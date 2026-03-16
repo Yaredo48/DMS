@@ -25,6 +25,12 @@ app.use(morgan('dev'));
 app.use('/api/auth', require('./src/routes/authRoutes'));
 
 app.use('/api/divisions', require('./src/routes/divisionRoutes'));
+app.use('/api/professionals', require('./src/routes/professionalRoutes'));
+
+app.use('/api/projects', require('./src/routes/projectRoutes'));
+app.use('/api/tasks', require('./src/routes/taskRoutes'));
+
+app.use('/api/announcements', require('./src/routes/announcementRoutes'));
 
 // Mount routes (we'll add later)
 app.get('/', (req, res) => {
