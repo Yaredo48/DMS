@@ -113,5 +113,5 @@ module.exports = {
   getProfessionals,
   addProfessional,
   removeProfessional,
-};o
+};
 
