@@ -21,6 +21,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use(helmet());
 app.use(cors());
 app.use(morgan('dev'));
+// Mount routes
+app.use('/api/auth', require('./src/routes/authRoutes'));
+
+app.use('/api/divisions', require('./src/routes/divisionRoutes'));
 
 // Mount routes (we'll add later)
 app.get('/', (req, res) => {
