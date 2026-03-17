@@ -1,8 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import ErrorBoundary from './components/ErrorBoundary';
 
-// Pages (we'll create them later)
+// Pages
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Divisions from './pages/Divisions';
@@ -11,86 +13,104 @@ import Projects from './pages/Projects';
 import Tasks from './pages/Tasks';
 import Announcements from './pages/Announcements';
 import Profile from './pages/Profile';
-
+import ProjectForm from './pages/ProjectForm';
+import ProjectDetail from './pages/ProjectDetail';
 import Layout from './components/Layout';
-
-// ... inside Routes
-<Route element={<Layout />}>
-  <Route path="/dashboard" element={<Dashboard />} />
-  <Route path="/divisions" element={<Divisions />} />
-  <Route path="/professionals" element={<Professionals />} />
-  <Route path="/projects" element={<Projects />} />
-  <Route path="/tasks" element={<Tasks />} />
-  <Route path="/announcements" element={<Announcements />} />
-  <Route path="/profile" element={<Profile />} />
-</Route>
 
 function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/divisions"
-            element={
-              <ProtectedRoute allowedRoles={['director']}>
-                <Divisions />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/professionals"
-            element={
-              <ProtectedRoute allowedRoles={['director', 'division_head']}>
-                <Professionals />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/projects"
-            element={
-              <ProtectedRoute>
-                <Projects />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/tasks"
-            element={
-              <ProtectedRoute>
-                <Tasks />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/announcements"
-            element={
-              <ProtectedRoute>
-                <Announcements />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="/" element={<Navigate to="/dashboard" />} />
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <ToastProvider>
+          <AuthProvider>
+            <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <Dashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/divisions"
+                element={
+                  <ProtectedRoute allowedRoles={['director']}>
+                    <Divisions />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/professionals"
+                element={
+                  <ProtectedRoute allowedRoles={['director', 'division_head']}>
+                    <Professionals />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/projects"
+                element={
+                  <ProtectedRoute>
+                    <Projects />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/projects/new"
+                element={
+                  <ProtectedRoute allowedRoles={['division_head', 'director']}>
+                    <ProjectForm />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/projects/edit/:id"
+                element={
+                  <ProtectedRoute allowedRoles={['division_head', 'director']}>
+                    <ProjectForm />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/projects/:id"
+                element={
+                  <ProtectedRoute>
+                    <ProjectDetail />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/tasks"
+                element={
+                  <ProtectedRoute>
+                    <Tasks />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/announcements"
+                element={
+                  <ProtectedRoute>
+                    <Announcements />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <Profile />
+                  </ProtectedRoute>
+                }
+              />
+              <Route path="/" element={<Navigate to="/dashboard" />} />
+            </Routes>
+          </AuthProvider>
+        </ToastProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 

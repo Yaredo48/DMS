@@ -96,8 +96,54 @@ const getMe = async (req, res) => {
   });
 };
 
+// @desc    Update user profile
+// @route   PUT /api/auth/profile
+// @access  Private
+const updateProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select('+password');
+    
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    // Update name if provided
+    if (req.body.name) {
+      user.name = req.body.name;
+    }
+
+    // Update password if provided
+    if (req.body.newPassword) {
+      // Verify current password
+      if (!req.body.currentPassword) {
+        return res.status(400).json({ message: 'Current password is required to change password' });
+      }
+      
+      if (!(await user.matchPassword(req.body.currentPassword))) {
+        return res.status(400).json({ message: 'Current password is incorrect' });
+      }
+      
+      user.password = req.body.newPassword;
+    }
+
+    await user.save();
+
+    res.json({
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      division: user.division,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
   getMe,
+  updateProfile,
 };

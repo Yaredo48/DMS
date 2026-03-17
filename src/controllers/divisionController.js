@@ -50,7 +50,14 @@ const createDivision = async (req, res) => {
 // @access  Private (Director and Division Heads)
 const getDivisions = async (req, res) => {
   try {
-    const divisions = await Division.find().populate('head', 'name email');
+    let filter = {};
+
+    // If user is division head, only show their division
+    if (req.user.role === 'division_head') {
+      filter.head = req.user.id;
+    }
+
+    const divisions = await Division.find(filter).populate('head', 'name email');
     res.json(divisions);
   } catch (error) {
     console.error(error);
@@ -153,7 +160,7 @@ const deleteDivision = async (req, res) => {
       { $set: { division: null } }
     );
 
-    await division.remove();
+    await division.deleteOne();
     res.json({ message: 'Division removed' });
   } catch (error) {
     console.error(error);

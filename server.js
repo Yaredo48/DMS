@@ -17,14 +17,10 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-
-
-
 // Security & logging middleware
 app.use(helmet());
 
 const rateLimit = require('express-rate-limit');
-const xss = require('xss-clean');
 
 // Rate limiting
 const limiter = rateLimit({
@@ -33,10 +29,10 @@ const limiter = rateLimit({
 });
 app.use('/api', limiter);
 
-// Data sanitization against XSS
-app.use(xss());
-
-app.use(cors());
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://localhost:5174'],
+  credentials: true
+}));
 app.use(morgan('dev'));
 // Mount routes
 app.use('/api/auth', require('./src/routes/authRoutes'));

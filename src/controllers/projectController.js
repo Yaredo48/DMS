@@ -138,7 +138,7 @@ const deleteProject = async (req, res) => {
       }
     }
 
-    await project.remove();
+    await project.deleteOne();
     res.json({ message: 'Project removed' });
   } catch (error) {
     console.error(error);

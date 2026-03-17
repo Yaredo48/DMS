@@ -101,7 +101,7 @@ const removeProfessional = async (req, res) => {
       return res.status(403).json({ message: 'Forbidden: not your division' });
     }
 
-    await professional.remove();
+    await professional.deleteOne();
     res.json({ message: 'Professional removed' });
   } catch (error) {
     console.error(error);
